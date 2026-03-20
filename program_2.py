@@ -8,15 +8,27 @@
 # Start your changes on line 13
 
 def word_separator(sentence):
-
-    new_sentence = ""
-    #    Add your logic here
+    mysentence = sentence + 'A'
+    length = len(mysentence)
+    
+    segments = []
+    prevx = 0
+    for x in range(length):
+        if mysentence[x].isupper():
+            word = mysentence[prevx:x]
+            if prevx == 0:
+                firstSegment = word
+            else:
+                segments.append(word)
+            prevx = x
+    
+    new_sentence = firstSegment + " " + " ".join(segments).lower() + "."
 
     return new_sentence.strip()
 
 # Example usage
 if __name__=="__main__":
-    sentence = "StopAndSmellTheRoses"
+    sentence = input("Input a sentence without spaces: ")
 
     new_sentence = word_separator(sentence)
 
