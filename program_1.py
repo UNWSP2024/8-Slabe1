@@ -7,9 +7,14 @@
 
 def initials_generator(personsName):
 
-    personsInitials = ""
-    #    Add your logic here
+    name = " " + personsName
+    length = len(name) - 1
+    segment = []
+    for x in range(length):
+        if name[x] == " ":
+            segment.append(name[x + 1])
 
+    personsInitials = segment[0] + segment[1] + segment[2]
     return personsInitials.strip()
 
 # Example usage
